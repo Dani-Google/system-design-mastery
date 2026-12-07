@@ -34,7 +34,7 @@ All in [chat_service.py](chat_service.py), 152 lines:
 - [Lines 26 to 33](chat_service.py#L26-L33) put the two chapter folders on the import path and import them. If a chapter fixes a bug, this design gets the fix too.
 - [`send`](chat_service.py#L81-L92): checks the sender is a member, then runs the append through chapter 13's store, keyed by conversation, sender and `client_message_id`. Two phones may pick the same ID, so the sender is part of the key.
 - [`_append`](chat_service.py#L94-L105): the one place a conversation's order is decided: the next sequence number, then one notice per other member.
-- [`Phone.sync`](chat_service.py#L130-L141) and [`_catch_up`](chat_service.py#L143-L152): a notice for a message already on screen is dropped; any other notice triggers one log read from the last message shown, which also fills every gap. The ack comes last, so a crash before it means the notice comes back, never that a message is lost.
+- [`Phone.sync`](chat_service.py#L132-L143) and [`_catch_up`](chat_service.py#L145-L154): a notice for a message already on screen is dropped; any other notice triggers one log read from the last message shown, which also fills every gap. The ack comes last, so a crash before it means the notice comes back, never that a message is lost.
 
 ## Run it
 
